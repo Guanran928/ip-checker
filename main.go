@@ -72,9 +72,7 @@ Disallow: /harm/to/self
 `)
 
 	default:
-		log.Printf("sourceIP: %s, isHeadless: %t", sourceIP, isHeadless)
 		http.NotFound(w, r)
-		return
 	}
 }
 
