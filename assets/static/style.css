@@ -3,17 +3,17 @@
 /* https://tailwindcss.com/docs/customizing-colors#default-color-palette */
 :root {
   --bg: #ede9fe;
-  --text: #2e1065;
-  --text-footer: #64748b;
   --table: #c4b5fd;
+  --text-footer: #475569;
+  --text: #2e1065;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --text: #f1f5f9;
     --bg: #0f172a;
-    --text-footer: #64748b;
     --table: #334155;
+    --text-footer: #94a3b8;
+    --text: #f1f5f9;
   }
 
   a:link {
