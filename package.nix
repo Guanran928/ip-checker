@@ -11,5 +11,6 @@ buildGoModule {
   meta = {
     homepage = "https://git.ny4.dev/nyancat/ip-checker";
     license = lib.licenses.mit;
+    mainProgram = "ip-checker";
   };
 }
