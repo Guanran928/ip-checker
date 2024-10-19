@@ -4,27 +4,47 @@ import (
 	"fmt"
 	"html/template"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"strings"
+	"sync"
+
+	"github.com/oschwald/geoip2-golang"
+)
+
+var (
+	db      *geoip2.Reader
+	tmpl    *template.Template
+	config  ServerConfig
+	ipCache sync.Map
 )
 
 type ServerConfig struct {
-	listen string
+	listen    string
+	countrydb string
 }
 
 func main() {
-	config := ServerConfig{
-		listen: getEnvOr("IP_CHECKER_LISTEN", ":8080"),
+	config = ServerConfig{
+		listen:    getEnvOr("IP_CHECKER_LISTEN", ":8080"),
+		countrydb: os.Getenv("IP_CHECKER_COUNTRY_DB"),
 	}
 
-	tmpl := template.Must(template.ParseFiles("assets/index.html"))
+	if config.countrydb != "" {
+		var err error
+		db, err = geoip2.Open(config.countrydb)
+		if err != nil {
+			log.Fatalf("Error opening GeoIP database: %v", err)
+		}
+		defer db.Close()
+	}
+
+	tmpl = template.Must(template.ParseFiles("assets/index.html"))
 
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./assets/static"))))
 
-	http.HandleFunc("/{$}", func(w http.ResponseWriter, r *http.Request) {
-		handleRequest(w, r, tmpl)
-	})
+	http.HandleFunc("/{$}", handleRequest)
 
 	http.HandleFunc("/robots.txt", func(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintf(w, `User-Agent: *
@@ -38,13 +58,33 @@ Disallow: /harm/to/self
 	log.Fatal(http.ListenAndServe(config.listen, nil))
 }
 
-func handleRequest(w http.ResponseWriter, r *http.Request, tmpl *template.Template) {
+func getIPCountry(ip string) string {
+	if config.countrydb == "" {
+		return "unknown"
+	}
+
+	if country, found := ipCache.Load(ip); found {
+		return country.(string)
+	}
+
+	record, err := db.Country(net.ParseIP(ip))
+	if err != nil {
+		log.Print(err)
+		return "an error occurred"
+	}
+
+	country := record.Country.Names["en"]
+	ipCache.Store(ip, country) // Cache the result
+	return country
+}
+
+func handleRequest(w http.ResponseWriter, r *http.Request) {
 	sourceIP := func() string {
-		if r.Header.Get("CF-Connecting-IP") != "" {
-			return r.Header.Get("CF-Connecting-IP")
+		if ip := r.Header.Get("CF-Connecting-IP"); ip != "" {
+			return ip
 		}
-		if r.Header.Get("X-Forwarded-For") != "" {
-			return r.Header.Get("X-Forwarded-For")
+    if ip := r.Header.Get("X-Forwarded-For"); ip != "" {
+			return ip
 		}
 		return strings.Split(r.RemoteAddr, ":")[0]
 	}()
@@ -67,7 +107,8 @@ func handleRequest(w http.ResponseWriter, r *http.Request, tmpl *template.Templa
 		w.Header().Set("Content-Security-Policy", strings.Join(csp, "; "))
 
 		data := map[string]string{
-			"sourceIP": sourceIP,
+			"sourceIP":      sourceIP,
+			"sourceCountry": getIPCountry(sourceIP),
 		}
 
 		err := tmpl.Execute(w, data)
