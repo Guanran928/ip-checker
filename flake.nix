@@ -38,6 +38,7 @@
           nativeBuildInputs = with pkgs; [
             go
             nodePackages.prettier
+            nodePackages.tailwindcss
           ];
         };
       }

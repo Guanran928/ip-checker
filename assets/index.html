@@ -5,50 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Ny4 IP Checker" />
     <title>What is my IP?</title>
-    <link href="static/style.css" rel="stylesheet" />
+    <link href="static/generated.css" rel="stylesheet" />
     <script src="static/script.js" defer></script>
   </head>
-  <body>
-    <div class="center">
-      <p>Ny4 IP checker!</p>
-      <!-- FIXME: this is not responsive -->
-      <table>
+  <body
+    class="text-violet-950 bg-violet-100 dark:text-slate-100 dark:bg-slate-900 font-mono font-medium text-sm md:text-base"
+  >
+    <div
+      class="flex flex-col min-h-screen justify-center items-center overflow-x-auto"
+    >
+      <p class="py-2">Ny4 IP checker!</p>
+      <table class="table-auto border-collapse">
         <thead>
           <tr>
-            <th>source</th>
-            <th>ip</th>
-            <th>location</th>
+            <th class="table-cell">source</th>
+            <th class="table-cell">ip</th>
+            <th class="table-cell">location</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <th>local</th>
-            <th>{{.sourceIP}}</th>
-            <th>N/A</th>
+            <td class="table-cell">local</td>
+            <td class="table-cell">{{.sourceIP}}</td>
+            <td class="table-cell">N/A</td>
           </tr>
           <tr>
-            <th>ip.sb</th>
-            <th id="check-ipsb-ip">Loading...</th>
-            <th id="check-ipsb-location">Loading...</th>
+            <td class="table-cell">ip.sb</td>
+            <td class="table-cell" id="check-ipsb-ip">Loading...</td>
+            <td class="table-cell" id="check-ipsb-location">Loading...</td>
           </tr>
           <tr>
-            <th>ipapi.is</th>
-            <th id="check-ipapiis-ip">Loading...</th>
-            <th id="check-ipapiis-location">Loading...</th>
+            <td class="table-cell">ipapi.is</td>
+            <td class="table-cell" id="check-ipapiis-ip">Loading...</td>
+            <td class="table-cell" id="check-ipapiis-location">Loading...</td>
           </tr>
           <tr>
-            <th>ip-api.com</th>
-            <th id="check-speedtestcn-ip">Loading...</th>
-            <th id="check-speedtestcn-location">Loading...</th>
+            <td class="table-cell">ip-api.com</td>
+            <td class="table-cell" id="check-speedtestcn-ip">Loading...</td>
+            <td class="table-cell" id="check-speedtestcn-location">
+              Loading...
+            </td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <footer>
+    <footer
+      class="absolute inset-x-0 bottom-0 py-2 text-center text-slate-600 dark:text-slate-400 text-xs md:text-sm"
+    >
       (c) 2024 Guanran Wang, source code licenced under MIT.
 
-      <a href="https://git.ny4.dev/nyancat/ip-checker">Git Repo</a>
+      <a
+        class="text-blue-500 hover:text-blue-600 visited:text-violet-500"
+        href="https://git.ny4.dev/nyancat/ip-checker"
+        >Git Repo</a
+      >
     </footer>
   </body>
 </html>
