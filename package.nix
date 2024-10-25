@@ -4,7 +4,7 @@ buildGoModule {
   pname = "ip-checker";
   version = "dev";
 
-  src = ./.;
+  src = ./api;
 
   vendorHash = "sha256-VvZcnTEgPXlAYEf2+2WZ2xlU4TWhTz+dBiA4j76GSvM=";
 

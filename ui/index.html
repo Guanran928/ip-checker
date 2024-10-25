@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Ny4 IP Checker" />
     <title>What is my IP?</title>
-    <link href="static/generated.css" rel="stylesheet" />
-    <script src="static/script.js" defer></script>
+    <link href="generated.css" rel="stylesheet" />
+    <script src="script.js" defer></script>
   </head>
   <body
     class="text-violet-950 bg-violet-100 dark:text-slate-100 dark:bg-slate-900 font-mono font-medium text-sm md:text-base"
@@ -26,8 +26,8 @@
         <tbody>
           <tr>
             <td class="table-cell">local</td>
-            <td class="table-cell">{{.sourceIP}}</td>
-            <td class="table-cell">{{.sourceCountry}}</td>
+            <td class="table-cell" id="check-ny4-ip">Loading...</td>
+            <td class="table-cell" id="check-ny4-location">Loading...</td>
           </tr>
           <tr>
             <td class="table-cell">ip.sb</td>
