@@ -22,16 +22,18 @@ var (
 )
 
 type ServerConfig struct {
-	Listen string
-	CityDB string
 	ASNDB  string
+	CityDB string
+	Listen string
+	Mode   string
 }
 
 func main() {
 	config = ServerConfig{
-		Listen: getEnvOr("IP_CHECKER_LISTEN", ":8080"),
-		CityDB: os.Getenv("IP_CHECKER_CITY_DB"),
 		ASNDB:  os.Getenv("IP_CHECKER_ASN_DB"),
+		CityDB: os.Getenv("IP_CHECKER_CITY_DB"),
+		Listen: getEnvOr("IP_CHECKER_LISTEN", ":8080"),
+		Mode:   os.Getenv("IP_CHECKER_MODE"),
 	}
 
 	if config.CityDB != "" {
@@ -135,6 +137,10 @@ func getIPCountry(ip string) string {
 
 func handleRequest(w http.ResponseWriter, r *http.Request) {
 	sourceIP := func() string {
+		if config.Mode == "dev" {
+			return "223.5.5.5"
+		}
+
 		if ip := r.Header.Get("X-Forwarded-For"); ip != "" {
 			return strings.Split(ip, ",")[0]
 		}
