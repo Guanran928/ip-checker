@@ -128,6 +128,8 @@ func generateJSON(ip string) (body, error) {
 }
 
 func handleRequest(w http.ResponseWriter, r *http.Request) {
+	w.Header().Add("Access-Control-Allow-Origin", "*")
+
 	sourceIP := func() string {
 		if q := r.URL.Query().Get("q"); q != "" {
 			return q
