@@ -1,11 +1,11 @@
 /** @type {import('tailwindcss').Config} */
-const { fontFamily } = require('tailwindcss/defaultTheme')
+const { fontFamily } = require("tailwindcss/defaultTheme");
 
 module.exports = {
-  content: ["./**/*.{html,js}"],
+  content: ["./src/**/*.{html,js}", "./index.html"],
   theme: {
     fontFamily: {
-      mono: ['"Fira Code"', ...fontFamily.mono,],
+      mono: ['"Fira Code"', ...fontFamily.mono],
     },
     extend: {},
   },

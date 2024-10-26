@@ -1,14 +1,15 @@
 {
   projectRootFile = "flake.nix";
 
-  ### nix
-  programs.deadnix.enable = true;
-  programs.statix.enable = true;
-  programs.nixfmt.enable = true;
+  programs = {
+    deadnix.enable = true;
+    gofmt.enable = true;
+    nixfmt.enable = true;
+    prettier.enable = true;
+    statix.enable = true;
+  };
 
-  ### go
-  programs.gofmt.enable = true;
-
-  ### misc
-  programs.prettier.enable = true;
+  settings.formatter.prettier.excludes = [
+    "ui/pnpm-lock.yaml"
+  ];
 }
