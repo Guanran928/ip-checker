@@ -38,13 +38,18 @@
         checks.formatting = treefmtEval.config.build.check inputs.self;
 
         ### nix develop
-        devShells.default = pkgs.mkShell {
+        devShells.default = pkgs.mkShellNoCC {
           nativeBuildInputs = with pkgs; [
             go
             nodePackages.prettier
             nodejs
             pnpm
           ];
+          shellHook = ''
+            export IP_CHECKER_CITY_DB=${pkgs.dbip-city-lite.mmdb}
+            export IP_CHECKER_ASN_DB=${pkgs.dbip-asn-lite.mmdb}
+            export IP_CHECKER_MODE=dev
+          '';
         };
       }
     );
