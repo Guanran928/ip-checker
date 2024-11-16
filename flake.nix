@@ -44,6 +44,7 @@
             nodePackages.prettier
             nodejs
             pnpm
+            typescript-language-server
           ];
           shellHook = ''
             export IP_CHECKER_CITY_DB=${pkgs.dbip-city-lite.mmdb}
