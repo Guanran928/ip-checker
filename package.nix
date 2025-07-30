@@ -35,7 +35,7 @@
     pnpmDeps = pnpm.fetchDeps {
       inherit (finalAttrs) pname version src;
       fetcherVersion = "2";
-      hash = "sha256-NIE1f9Oftyyi0YZ3iGHjuyzxWX2tCrpaU3xU3C24qfE=";
+      hash = "sha256-ZQujPC/1BFu1IwCA8hv3nue/VXf8hCrSgckWBVcJt0w=";
     };
 
     buildPhase = ''
