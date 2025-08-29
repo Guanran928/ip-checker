@@ -73,4 +73,5 @@ async function main(): Promise<void> {
     .catch((error) => console.log("Error fetching Speedtest CN data:", error));
 }
 
-window.onload = main;
+document.addEventListener("DOMContentLoaded", main);
+
