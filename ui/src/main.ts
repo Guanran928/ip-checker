@@ -1,77 +1,88 @@
+interface IPInfoSource {
+  url: string;
+  ip?: (data: any) => string;
+  location: (data: any) => string[];
+  ip_id: string;
+  location_id: string;
+}
+
+const sources: IPInfoSource[] = [
+  {
+    url: "https://ip.ny4.dev/api/v1/ip",
+    ip_id: "check-ny4-ip",
+    location_id: "check-ny4-location",
+    ip: (data) => data.ip,
+    location: (data) => [
+      data.country,
+      data.region,
+      data.city,
+      data.organization,
+    ],
+  },
+  {
+    url: "https://api.ip.sb/geoip",
+    ip_id: "check-ipsb-ip",
+    location_id: "check-ipsb-location",
+    ip: (data) => data.ip,
+    location: (data) => [data.country, data.region, data.city, data.isp],
+  },
+  {
+    url: "https://api.ipapi.is/",
+    ip_id: "check-ipapi-ip",
+    location_id: "check-ipapi-location",
+    ip: (data) => data.ip,
+    location: (data) => [
+      data.location.country,
+      data.location.state,
+      data.location.city,
+      data.company.name,
+    ],
+  },
+  {
+    url: "https://api-v3.speedtest.cn/ip",
+    ip_id: "check-speedtestcn-ip",
+    location_id: "check-speedtestcn-location",
+    ip: (data) => data.data.ip,
+    location: (data) => [
+      data.data.country,
+      data.data.province,
+      data.data.city,
+      data.data.isp,
+    ],
+  },
+];
+
 async function main(): Promise<void> {
-  fetch("https://ip.ny4.dev/api/v1/ip")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    })
-    .then((data) => {
-      document.getElementById("check-ny4-ip")!.innerText = data.ip;
-      document.getElementById("check-ny4-location")!.innerText = [
-        data.city,
-        data.region,
-        data.country,
-        data.organization,
-      ].join(", ");
-    })
-    .catch((error) => console.log("Error fetching IP SB data:", error));
+  sources.forEach((source) => {
+    fetch(source.url)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`HTTP error! Status: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        if (source.ip) {
+          const ipElement = document.getElementById(source.ip_id);
+          ipElement!.innerText = source.ip(data);
+        }
 
-  fetch("https://api.ip.sb/geoip")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    })
-    .then((data) => {
-      document.getElementById("check-ipsb-ip")!.innerText = data.ip;
-      document.getElementById("check-ipsb-location")!.innerText = [
-        data.city,
-        data.region,
-        data.country,
-        data.isp,
-      ].join(", ");
-    })
-    .catch((error) => console.log("Error fetching IP SB data:", error));
-
-  fetch("https://api.ipapi.is/")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    })
-    .then((data) => {
-      document.getElementById("check-ipapiis-ip")!.innerText = data.ip;
-      document.getElementById("check-ipapiis-location")!.innerText = [
-        data.location.city,
-        data.location.state,
-        data.location.country,
-        data.company.name,
-      ].join(", ");
-    })
-    .catch((error) => console.log("Error fetching IP API IS data:", error));
-
-  fetch("https://api-v3.speedtest.cn/ip")
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(`HTTP error! Status: ${response.status}`);
-      }
-      return response.json();
-    })
-    .then((data) => {
-      const v = data.data;
-      document.getElementById("check-speedtestcn-ip")!.innerText = v.ip;
-      document.getElementById("check-speedtestcn-location")!.innerText = [
-        v.city,
-        v.province,
-        v.country,
-        v.isp,
-      ].join(", ");
-    })
-    .catch((error) => console.log("Error fetching Speedtest CN data:", error));
+        const locationElement = document.getElementById(source.location_id);
+        if (locationElement) {
+          locationElement.innerText = source
+            .location(data)
+            .filter((str) => str)
+            .join(", ");
+        }
+      })
+      .catch((error) => {
+        console.error(`Error fetching data from ${source.url}:`, error);
+        if (source.location_id) {
+          const locationElement = document.getElementById(source.location_id);
+          locationElement!.innerText = "Failed to load data.";
+        }
+      });
+  });
 }
 
 document.addEventListener("DOMContentLoaded", main);
-
