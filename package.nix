@@ -15,7 +15,7 @@
     vendorHash = "sha256-VvZcnTEgPXlAYEf2+2WZ2xlU4TWhTz+dBiA4j76GSvM=";
 
     meta = {
-      homepage = "https://git.ny4.dev/nyancat/ip-checker";
+      homepage = "https://github.com/Guanran928/ip-checker";
       license = lib.licenses.mit;
       mainProgram = "ip-checker";
     };
@@ -55,7 +55,7 @@
     '';
 
     meta = {
-      homepage = "https://git.ny4.dev/nyancat/ip-checker";
+      homepage = "https://github.com/Guanran928/ip-checker";
       license = lib.licenses.mit;
     };
   });
