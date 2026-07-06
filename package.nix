@@ -1,8 +1,10 @@
 {
   lib,
   buildGoModule,
+  fetchPnpmDeps,
   nodejs,
   pnpm,
+  pnpmConfigHook,
   stdenv,
 }:
 {
@@ -29,13 +31,14 @@
 
     nativeBuildInputs = [
       nodejs
-      pnpm.configHook
+      pnpm
+      pnpmConfigHook
     ];
 
-    pnpmDeps = pnpm.fetchDeps {
+    pnpmDeps = fetchPnpmDeps {
       inherit (finalAttrs) pname version src;
-      fetcherVersion = 2;
-      hash = "sha256-ZQujPC/1BFu1IwCA8hv3nue/VXf8hCrSgckWBVcJt0w=";
+      fetcherVersion = 3;
+      hash = "sha256-N2+DOM+4KZ2zkSn6R+fvmOVUTyU45u1LeDXUv/Fec8Q=";
     };
 
     buildPhase = ''
