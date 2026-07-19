@@ -41,7 +41,7 @@
         devShells.default = pkgs.mkShell {
           nativeBuildInputs = with pkgs; [
             go
-            nodePackages.prettier
+            prettier
             nodejs
             pnpm
             typescript-language-server
@@ -50,11 +50,12 @@
             cargo
             rust-analyzer
           ];
-          shellHook = ''
-            export IP_CHECKER_CITY_DB=${pkgs.dbip-city-lite.mmdb}
-            export IP_CHECKER_ASN_DB=${pkgs.dbip-asn-lite.mmdb}
-            export IP_CHECKER_MODE=dev
-          '';
+
+          env = {
+            IP_CHECKER_CITY_DB=pkgs.dbip-city-lite.mmdb;
+            IP_CHECKER_ASN_DB=pkgs.dbip-asn-lite.mmdb;
+            IP_CHECKER_MODE="dev";
+};
         };
       }
     );
